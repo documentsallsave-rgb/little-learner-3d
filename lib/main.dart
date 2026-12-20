@@ -1,10 +1,24 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 
 void main() => runApp(const LittleLearnerApp());
 
 const purple = Color(0xFF6557D9);
 const ink = Color(0xFF28234A);
+final FlutterTts learnerTts = FlutterTts();
+
+Future<void> speakLearning(String text, {required bool bengali}) async {
+  try {
+    await learnerTts.stop();
+    await learnerTts.setLanguage(bengali ? 'bn-IN' : 'en-US');
+    await learnerTts.setSpeechRate(0.42);
+    await learnerTts.setPitch(1.08);
+    await learnerTts.speak(text);
+  } catch (_) {
+    // Voice availability depends on the Android device's installed TTS engine.
+  }
+}
 
 class LittleLearnerApp extends StatefulWidget {
   const LittleLearnerApp({super.key});
@@ -122,11 +136,17 @@ class AlphabetScreen extends StatelessWidget {
           final colors = [const Color(0xFFFF8A80), const Color(0xFF64C9B5), const Color(0xFFFFB74D), const Color(0xFF7986CB), const Color(0xFF81C784), const Color(0xFFBA68C8)];
           return GameCard(
             color: colors[i % colors.length],
-            onTap: () => showDialog(context: context, builder: (_) => AlertDialog(
+            onTap: () {
+              speakLearning(bengali ? '$letter, ${alphabetBn[letter]}' : '$letter for ${alphabetWords[letter]}', bengali: bengali);
+              showDialog(context: context, builder: (_) => AlertDialog(
               title: Text('$letter is for ${alphabetWords[letter]}'),
               content: Text(bengali ? '$letter — ${alphabetBn[letter]}\n${alphabetWords[letter]}' : '$letter — ${alphabetWords[letter]}', style: const TextStyle(fontSize: 23, fontWeight: FontWeight.bold)),
-              actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(bengali ? 'বুঝেছি!' : 'Got it!'))],
-            )),
+              actions: [
+                TextButton(onPressed: () => speakLearning(bengali ? '$letter, ${alphabetBn[letter]}' : '$letter for ${alphabetWords[letter]}', bengali: bengali), child: const Icon(Icons.volume_up_rounded)),
+                TextButton(onPressed: () => Navigator.pop(context), child: Text(bengali ? 'বুঝেছি!' : 'Got it!'))
+              ],
+            ));
+            },
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
               Text(letter, style: const TextStyle(fontSize: 48, fontWeight: FontWeight.w900, color: Colors.white, shadows: [Shadow(color: Colors.black26, blurRadius: 5, offset: Offset(2, 3))])),
               Text(bengali ? alphabetBn[letter]! : alphabetWords[letter]!, textAlign: TextAlign.center, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Colors.white)),
@@ -155,11 +175,17 @@ class NumbersScreen extends StatelessWidget {
       itemBuilder: (context, i) {
         final n = i + 1;
         final color = Colors.primaries[i % Colors.primaries.length].shade300;
-        return GameCard(color: color, onTap: () => showDialog(context: context, builder: (_) => AlertDialog(
+        return GameCard(color: color, onTap: () {
+          speakLearning(numberWords(n), bengali: false);
+          showDialog(context: context, builder: (_) => AlertDialog(
           title: Text('$n  •  ${numberWords(n)}'),
           content: Text(numberWords(n).toUpperCase().replaceAll(' ', '   '), textAlign: TextAlign.center, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900, letterSpacing: 1)),
-          actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(bengali ? 'পরেরটি' : 'Next'))],
-        )), child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          actions: [
+            TextButton(onPressed: () => speakLearning(numberWords(n), bengali: false), child: const Icon(Icons.volume_up_rounded)),
+            TextButton(onPressed: () => Navigator.pop(context), child: Text(bengali ? 'পরেরটি' : 'Next'))
+          ],
+        ));
+        }, child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
           Text('$n', style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: Colors.white)),
           Text(numberWords(n), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.white)),
         ]));
@@ -257,25 +283,39 @@ class SectionIntro extends StatelessWidget {
   );
 }
 
-class GameCard extends StatelessWidget {
+class GameCard extends StatefulWidget {
   final Color color;
   final Widget child;
   final VoidCallback onTap;
   const GameCard({super.key, required this.color, required this.child, required this.onTap});
   @override
-  Widget build(BuildContext context) => Material(
-    color: Colors.transparent,
-    child: InkWell(
-      borderRadius: BorderRadius.circular(23),
-      onTap: onTap,
-      child: Ink(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(23),
-          gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [color.withOpacity(.72), color]),
-          border: Border.all(color: Colors.white, width: 2),
-          boxShadow: const [BoxShadow(color: Color(0x33231D54), blurRadius: 8, offset: Offset(0, 5))],
+  State<GameCard> createState() => _GameCardState();
+}
+
+class _GameCardState extends State<GameCard> {
+  bool pressed = false;
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTapDown: (_) => setState(() => pressed = true),
+    onTapCancel: () => setState(() => pressed = false),
+    onTapUp: (_) => setState(() => pressed = false),
+    onTap: widget.onTap,
+    child: AnimatedScale(
+      scale: pressed ? 0.94 : 1,
+      duration: const Duration(milliseconds: 160),
+      curve: Curves.easeOutBack,
+      child: Transform(
+        alignment: Alignment.center,
+        transform: Matrix4.identity()..setEntry(3, 2, 0.0015)..rotateX(pressed ? 0.035 : 0)..rotateY(pressed ? -0.035 : 0),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(23),
+            gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [widget.color.withOpacity(.72), widget.color]),
+            border: Border.all(color: Colors.white, width: 2),
+            boxShadow: const [BoxShadow(color: Color(0x33231D54), blurRadius: 8, offset: Offset(0, 5))],
+          ),
+          child: Center(child: widget.child),
         ),
-        child: Center(child: child),
       ),
     ),
   );
