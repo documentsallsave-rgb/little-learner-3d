@@ -67,10 +67,10 @@ class _MainScreenState extends State<MainScreen> {
         selectedIndex: tab,
         onDestinationSelected: (v) => setState(() => tab = v),
         destinations: [
-          NavigationDestination(icon: const Icon(Icons.home_rounded), label: widget.bn ? 'হোম' : 'Home'),
-          const NavigationDestination(icon: Icon(Icons.abc_rounded), label: 'A–Z'),
-          NavigationDestination(icon: const Icon(Icons.numbers_rounded), label: widget.bn ? 'সংখ্যা' : 'Numbers'),
-          NavigationDestination(icon: const Icon(Icons.sports_esports_rounded), label: widget.bn ? 'খেলা' : 'Games'),
+          NavigationDestination(icon: const Icon(Icons.home_rounded), label: widget.bn ? 'рж╣рзЛржо' : 'Home'),
+          const NavigationDestination(icon: Icon(Icons.abc_rounded), label: 'AтАУZ'),
+          NavigationDestination(icon: const Icon(Icons.numbers_rounded), label: widget.bn ? 'рж╕ржВржЦрзНржпрж╛' : 'Numbers'),
+          NavigationDestination(icon: const Icon(Icons.sports_esports_rounded), label: widget.bn ? 'ржЦрзЗрж▓рж╛' : 'Games'),
         ],
       ),
     );
@@ -85,8 +85,8 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(16), children: [
     Row(children: [
-      const Text('🐼', style: TextStyle(fontSize: 38)),
-      Expanded(child: Text(bn ? 'হ্যালো, ছোট্ট শিক্ষার্থী!' : 'Hello, Little Learner!',
+      const Text('ЁЯР╝', style: TextStyle(fontSize: 38)),
+      Expanded(child: Text(bn ? 'рж╣рзНржпрж╛рж▓рзЛ, ржЫрзЛржЯрзНржЯ рж╢рж┐ржХрзНрж╖рж╛рж░рзНржерзА!' : 'Hello, Little Learner!',
         style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900))),
       LangSwitch(bn: bn, changed: onLanguage),
     ]),
@@ -95,32 +95,32 @@ class HomePage extends StatelessWidget {
       const Panda(size: 118),
       const Text('Little Learner 3D', style: TextStyle(fontSize: 29, fontWeight: FontWeight.w900,
         shadows: [Shadow(color: pink, blurRadius: 18)])),
-      Text(bn ? 'শেখো • খেলো • বড় হও' : 'LEARN • PLAY • GROW',
+      Text(bn ? 'рж╢рзЗржЦрзЛ тАв ржЦрзЗрж▓рзЛ тАв ржмржбрж╝ рж╣ржУ' : 'LEARN тАв PLAY тАв GROW',
         style: const TextStyle(color: Color(0xFFFFA9E9), letterSpacing: 1.5)),
       const SizedBox(height: 14),
       const Row(children: [
-        Expanded(child: Stat(icon: '⭐', label: 'Level 1', value: '120 XP')),
+        Expanded(child: Stat(icon: 'тнР', label: 'Level 1', value: '120 XP')),
         SizedBox(width: 10),
-        Expanded(child: Stat(icon: '🏆', label: 'Points', value: '120')),
+        Expanded(child: Stat(icon: 'ЁЯПЖ', label: 'Points', value: '120')),
       ]),
     ])),
     const SizedBox(height: 20),
-    Text(bn ? 'আজ কী শিখবে?' : 'WHAT WILL YOU LEARN TODAY?',
+    Text(bn ? 'ржЖржЬ ржХрзА рж╢рж┐ржЦржмрзЗ?' : 'WHAT WILL YOU LEARN TODAY?',
       style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1)),
     const SizedBox(height: 12),
     Row(children: [
-      Expanded(child: Tile(icon: '🔤', title: 'A to Z', sub: bn ? 'অক্ষর ও বানান' : 'Letters & spelling',
+      Expanded(child: Tile(icon: 'ЁЯФд', title: 'A to Z', sub: bn ? 'ржЕржХрзНрж╖рж░ ржУ ржмрж╛ржирж╛ржи' : 'Letters & spelling',
         colors: const [Color(0xFF8E35D9), Color(0xFF3E168D)], tap: () => go(1))),
       const SizedBox(width: 9),
-      Expanded(child: Tile(icon: '🔢', title: 'Numbers', sub: bn ? 'সংখ্যা শেখা' : 'Count & spell',
+      Expanded(child: Tile(icon: 'ЁЯФв', title: 'Numbers', sub: bn ? 'рж╕ржВржЦрзНржпрж╛ рж╢рзЗржЦрж╛' : 'Count & spell',
         colors: const [Color(0xFF087BC9), Color(0xFF142B91)], tap: () => go(2))),
       const SizedBox(width: 9),
-      Expanded(child: Tile(icon: '🎮', title: 'Games', sub: bn ? 'মজার খেলা' : 'Play & learn',
+      Expanded(child: Tile(icon: 'ЁЯОо', title: 'Games', sub: bn ? 'ржоржЬрж╛рж░ ржЦрзЗрж▓рж╛' : 'Play & learn',
         colors: const [Color(0xFFB52B9E), Color(0xFF5A168E)], tap: () => go(3))),
     ]),
     const SizedBox(height: 16),
-    NeonCard(child: Text(bn ? '💡 প্রতিদিন একটু একটু করে শিখি। তুমি পারবে!' :
-      '💡 A little learning every day. You can do it!',
+    NeonCard(child: Text(bn ? 'ЁЯТб ржкрзНрж░рждрж┐ржжрж┐ржи ржПржХржЯрзБ ржПржХржЯрзБ ржХрж░рзЗ рж╢рж┐ржЦрж┐ред рждрзБржорж┐ ржкрж╛рж░ржмрзЗ!' :
+      'ЁЯТб A little learning every day. You can do it!',
       style: const TextStyle(fontWeight: FontWeight.bold))),
   ]);
 }
@@ -136,7 +136,7 @@ class LangSwitch extends StatelessWidget {
       border: Border.all(color: purple)),
     child: Row(mainAxisSize: MainAxisSize.min, children: [
       _button('EN', !bn, () => changed(false)),
-      _button('বাংলা', bn, () => changed(true)),
+      _button('ржмрж╛ржВрж▓рж╛', bn, () => changed(true)),
     ]),
   );
   Widget _button(String s, bool active, VoidCallback tap) => GestureDetector(
@@ -151,8 +151,8 @@ class LangSwitch extends StatelessWidget {
 
 const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const words = ['Apple','Ball','Cat','Dog','Elephant','Fish','Grapes','House','Ice cream','Juice','Kite','Lion','Moon','Nest','Orange','Parrot','Queen','Rabbit','Sun','Tiger','Umbrella','Van','Watch','Xylophone','Yo-yo','Zebra'];
-const bangla = ['আপেল','বল','বিড়াল','কুকুর','হাতি','মাছ','আঙুর','বাড়ি','আইসক্রিম','জুস','ঘুড়ি','সিংহ','চাঁদ','বাসা','কমলালেবু','টিয়া','রানি','খরগোশ','সূর্য','বাঘ','ছাতা','গাড়ি','ঘড়ি','জাইলোফোন','ইয়ো-ইয়ো','জেব্রা'];
-const emojis = ['🍎','⚽','🐱','🐶','🐘','🐠','🍇','🏠','🍦','🧃','🪁','🦁','🌙','🪺','🍊','🦜','👑','🐰','☀️','🐯','☂️','🚐','⌚','🎼','🪀','🦓'];
+const bangla = ['ржЖржкрзЗрж▓','ржмрж▓','ржмрж┐ржбрж╝рж╛рж▓','ржХрзБржХрзБрж░','рж╣рж╛рждрж┐','ржорж╛ржЫ','ржЖржЩрзБрж░','ржмрж╛ржбрж╝рж┐','ржЖржЗрж╕ржХрзНрж░рж┐ржо','ржЬрзБрж╕','ржШрзБржбрж╝рж┐','рж╕рж┐ржВрж╣','ржЪрж╛ржБржж','ржмрж╛рж╕рж╛','ржХржорж▓рж╛рж▓рзЗржмрзБ','ржЯрж┐ржпрж╝рж╛','рж░рж╛ржирж┐','ржЦрж░ржЧрзЛрж╢','рж╕рзВрж░рзНржп','ржмрж╛ржШ','ржЫрж╛рждрж╛','ржЧрж╛ржбрж╝рж┐','ржШржбрж╝рж┐','ржЬрж╛ржЗрж▓рзЛржлрзЛржи','ржЗржпрж╝рзЛ-ржЗржпрж╝рзЛ','ржЬрзЗржмрзНрж░рж╛'];
+const emojis = ['ЁЯНО','тЪ╜','ЁЯР▒','ЁЯР╢','ЁЯРШ','ЁЯРа','ЁЯНЗ','ЁЯПа','ЁЯНж','ЁЯзГ','ЁЯкБ','ЁЯжБ','ЁЯМЩ','ЁЯк║','ЁЯНК','ЁЯжЬ','ЁЯСС','ЁЯР░','тШАя╕П','ЁЯРп','тШВя╕П','ЁЯЪР','тМЪ','ЁЯО╝','ЁЯкА','ЁЯжУ'];
 const palette = [Color(0xFF8E35D9), Color(0xFF087BC9), Color(0xFFB52B9E), Color(0xFF253B9B)];
 
 class AlphabetPage extends StatefulWidget {
@@ -163,18 +163,29 @@ class AlphabetPage extends StatefulWidget {
 }
 class _AlphabetPageState extends State<AlphabetPage> {
   int selected = 0;
+
+  void selectLetter(int index) {
+    setState(() => selected = index);
+    final word = words[index];
+    final spelling = word.replaceAll(' ', '').toUpperCase().split('').join(' - ');
+    final message = widget.bn
+        ? '${letters[index]} for $word. Spelling: $spelling. ${bangla[index]}'
+        : '${letters[index]} for $word. Spelling: $spelling';
+    say(message, widget.bn);
+  }
+
   @override
   Widget build(BuildContext context) {
     final w = words[selected];
     return ListView(padding: const EdgeInsets.all(15), children: [
-      Heading(title: 'A to Z', sub: widget.bn ? 'ছবি দেখে অক্ষর ও বানান শেখো' : 'Learn letters, words and spelling'),
+      Heading(title: 'A to Z', sub: widget.bn ? 'ржЫржмрж┐ ржжрзЗржЦрзЗ ржЕржХрзНрж╖рж░ ржУ ржмрж╛ржирж╛ржи рж╢рзЗржЦрзЛ' : 'Learn letters, words and spelling'),
       NeonCard(child: Column(children: [
         Row(children: [
           Text(letters[selected], style: const TextStyle(fontSize: 58, color: pink, fontWeight: FontWeight.w900)),
           const SizedBox(width: 12),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(w.toUpperCase(), style: const TextStyle(fontSize: 22, color: Colors.amber, fontWeight: FontWeight.w900)),
-            Text(w.toUpperCase().split('').join(' - '), style: const TextStyle(fontSize: 11)),
+            Text(w.replaceAll(' ', '').toUpperCase().split('').join(' - '), style: const TextStyle(fontSize: 11)),
             Text(widget.bn ? bangla[selected] : 'Tap speaker to listen',
               style: const TextStyle(color: Color(0xFFFF8EDC), fontSize: 16)),
           ])),
@@ -182,16 +193,15 @@ class _AlphabetPageState extends State<AlphabetPage> {
         ]),
         Align(alignment: Alignment.centerRight, child: FilledButton.icon(
           style: FilledButton.styleFrom(backgroundColor: pink),
-          onPressed: () => say(widget.bn ? '${letters[selected]}, $w, ${bangla[selected]}' :
-            '${letters[selected]} for $w. Spelling: ${w.split('').join(' ')}', widget.bn),
-          icon: const Icon(Icons.volume_up), label: Text(widget.bn ? 'শোনো' : 'Listen'))),
+          onPressed: () => selectLetter(selected),
+          icon: const Icon(Icons.volume_up), label: Text(widget.bn ? 'рж╢рзЛржирзЛ' : 'Listen'))),
       ])),
       const SizedBox(height: 13),
       GridView.builder(shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), itemCount: 26,
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 4,
           crossAxisSpacing: 8, mainAxisSpacing: 8, childAspectRatio: .82),
         itemBuilder: (_, i) => GestureDetector(
-          onTap: () => setState(() => selected = i),
+          onTap: () => selectLetter(i),
           child: Container(decoration: BoxDecoration(
             gradient: LinearGradient(colors: selected == i ? [pink, purple] : [const Color(0xFF20145B), const Color(0xFF101C50)]),
             borderRadius: BorderRadius.circular(15), border: Border.all(color: selected == i ? pink : const Color(0xFF6042A6))),
@@ -214,10 +224,10 @@ class NumbersPage extends StatefulWidget {
 class _NumbersPageState extends State<NumbersPage> {
   int selected = 5;
   static const en = ['ZERO','ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN','ELEVEN','TWELVE','THIRTEEN','FOURTEEN','FIFTEEN','SIXTEEN','SEVENTEEN','EIGHTEEN','NINETEEN','TWENTY'];
-  static const bn = ['শূন্য','এক','দুই','তিন','চার','পাঁচ','ছয়','সাত','আট','নয়','দশ','এগারো','বারো','তেরো','চৌদ্দ','পনেরো','ষোলো','সতেরো','আঠারো','উনিশ','বিশ'];
+  static const bn = ['рж╢рзВржирзНржп','ржПржХ','ржжрзБржЗ','рждрж┐ржи','ржЪрж╛рж░','ржкрж╛ржБржЪ','ржЫржпрж╝','рж╕рж╛ржд','ржЖржЯ','ржиржпрж╝','ржжрж╢','ржПржЧрж╛рж░рзЛ','ржмрж╛рж░рзЛ','рждрзЗрж░рзЛ','ржЪрзМржжрзНржж','ржкржирзЗрж░рзЛ','рж╖рзЛрж▓рзЛ','рж╕рждрзЗрж░рзЛ','ржЖржарж╛рж░рзЛ','ржЙржирж┐рж╢','ржмрж┐рж╢'];
   @override
   Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(15), children: [
-    Heading(title: widget.bn ? 'সংখ্যা শেখা' : 'Numbers', sub: widget.bn ? 'সংখ্যা দেখো, বানান শেখো' : 'Count, read and spell'),
+    Heading(title: widget.bn ? 'рж╕ржВржЦрзНржпрж╛ рж╢рзЗржЦрж╛' : 'Numbers', sub: widget.bn ? 'рж╕ржВржЦрзНржпрж╛ ржжрзЗржЦрзЛ, ржмрж╛ржирж╛ржи рж╢рзЗржЦрзЛ' : 'Count, read and spell'),
     NeonCard(child: Row(children: [
       Text('$selected', style: const TextStyle(fontSize: 62, color: Color(0xFF5EDBFF), fontWeight: FontWeight.w900)),
       const SizedBox(width: 15),
@@ -226,18 +236,18 @@ class _NumbersPageState extends State<NumbersPage> {
         Text(en[selected].split('').join(' - '), style: const TextStyle(fontSize: 11)),
         Text(widget.bn ? bn[selected] : 'Number $selected', style: const TextStyle(color: Color(0xFFFF8EDC))),
       ])),
-      const Text('🔢', style: TextStyle(fontSize: 55)),
+      const Text('ЁЯФв', style: TextStyle(fontSize: 55)),
     ])),
     const SizedBox(height: 10),
     FilledButton.icon(style: FilledButton.styleFrom(backgroundColor: blue),
       onPressed: () => say(widget.bn ? '${bn[selected]}, ${en[selected]}' :
         '$selected, ${en[selected]}. Spelling ${en[selected].split('').join(' ')}', widget.bn),
-      icon: const Icon(Icons.volume_up), label: Text(widget.bn ? 'উচ্চারণ শোনো' : 'Hear pronunciation')),
+      icon: const Icon(Icons.volume_up), label: Text(widget.bn ? 'ржЙржЪрзНржЪрж╛рж░ржг рж╢рзЛржирзЛ' : 'Hear pronunciation')),
     const SizedBox(height: 12),
     GridView.builder(shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), itemCount: 21,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 4,
         crossAxisSpacing: 8, mainAxisSpacing: 8, childAspectRatio: 1.05),
-      itemBuilder: (_, i) => GestureDetector(onTap: () => setState(() => selected = i),
+      itemBuilder: (_, i) => GestureDetector(onTap: () => selectLetter(i),
         child: Container(decoration: BoxDecoration(
           gradient: LinearGradient(colors: selected == i ? [blue, purple] : [const Color(0xFF17205D), const Color(0xFF241052)]),
           borderRadius: BorderRadius.circular(14), border: Border.all(color: selected == i ? blue : const Color(0xFF6244A6))),
@@ -246,7 +256,7 @@ class _NumbersPageState extends State<NumbersPage> {
             Text(widget.bn ? bn[i] : en[i], style: const TextStyle(fontSize: 9)),
           ]))),
     ),
-    Text(widget.bn ? 'এই সংস্করণে ০–২০ পর্যন্ত সংখ্যা আছে।' : 'This version includes numbers 0–20.',
+    Text(widget.bn ? 'ржПржЗ рж╕ржВрж╕рзНржХрж░ржгрзЗ рзжтАУрзирзж ржкрж░рзНржпржирзНржд рж╕ржВржЦрзНржпрж╛ ржЖржЫрзЗред' : 'This version includes numbers 0тАУ20.',
       style: const TextStyle(color: Colors.white54, fontSize: 11)),
   ]);
 }
@@ -272,32 +282,32 @@ class _PandaGamePageState extends State<PandaGamePage> with SingleTickerProvider
   void choose(int n) {
     if (n == answer) {
       setState(() { score += 10; round++; next(); });
-      say(widget.bn ? 'সাবাশ! তুমি পেরেছ!' : 'Amazing! Great job!', widget.bn);
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('⭐ +10 XP — Great job!')));
+      say(widget.bn ? 'рж╕рж╛ржмрж╛рж╢! рждрзБржорж┐ ржкрзЗрж░рзЗржЫ!' : 'Amazing! Great job!', widget.bn);
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('тнР +10 XP тАФ Great job!')));
     } else {
-      say(widget.bn ? 'আবার চেষ্টা করো' : 'Try again', widget.bn);
+      say(widget.bn ? 'ржЖржмрж╛рж░ ржЪрзЗрж╖рзНржЯрж╛ ржХрж░рзЛ' : 'Try again', widget.bn);
     }
   }
   @override
   Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(15), children: [
-    Heading(title: 'Panda Games', sub: widget.bn ? 'খেলতে খেলতে শেখো' : 'Play, learn and earn stars'),
+    Heading(title: 'Panda Games', sub: widget.bn ? 'ржЦрзЗрж▓рждрзЗ ржЦрзЗрж▓рждрзЗ рж╢рзЗржЦрзЛ' : 'Play, learn and earn stars'),
     NeonCard(child: Column(children: [
       AnimatedBuilder(animation: c, builder: (_, __) => Transform.translate(
-        offset: Offset(0, -8 * c.value), child: const Text('🐼', style: TextStyle(fontSize: 100)))),
-      Text(widget.bn ? 'পান্ডার কুইজ!' : "Panda's Number Quiz!",
+        offset: Offset(0, -8 * c.value), child: const Text('ЁЯР╝', style: TextStyle(fontSize: 100)))),
+      Text(widget.bn ? 'ржкрж╛ржирзНржбрж╛рж░ ржХрзБржЗржЬ!' : "Panda's Number Quiz!",
         style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
-      Text(widget.bn ? 'সঠিক সংখ্যাটি বেছে নাও: $answer' : 'Choose the number: $answer',
+      Text(widget.bn ? 'рж╕ржарж┐ржХ рж╕ржВржЦрзНржпрж╛ржЯрж┐ ржмрзЗржЫрзЗ ржирж╛ржУ: $answer' : 'Choose the number: $answer',
         style: const TextStyle(color: Color(0xFFFFB6EB))),
       const SizedBox(height: 8),
-      Text('⭐ $score XP', style: const TextStyle(color: Colors.amber, fontSize: 20, fontWeight: FontWeight.w900)),
+      Text('тнР $score XP', style: const TextStyle(color: Colors.amber, fontSize: 20, fontWeight: FontWeight.w900)),
       const SizedBox(height: 12),
       Wrap(spacing: 10, runSpacing: 10, children: options.map((n) => SizedBox(width: 105, height: 60,
         child: FilledButton(style: FilledButton.styleFrom(backgroundColor: n.isEven ? blue : pink),
           onPressed: () => choose(n), child: Text('$n', style: const TextStyle(fontSize: 27, fontWeight: FontWeight.w900))))).toList()),
     ])),
     const SizedBox(height: 13),
-    Promo(icon: '🔤', title: 'Spelling Fun', sub: widget.bn ? 'শব্দের বানান বলো' : 'Spell the word'),
-    Promo(icon: '🧩', title: 'Matching Game', sub: widget.bn ? 'ছবি ও শব্দ মেলাও' : 'Match pictures and words'),
+    Promo(icon: 'ЁЯФд', title: 'Spelling Fun', sub: widget.bn ? 'рж╢ржмрзНржжрзЗрж░ ржмрж╛ржирж╛ржи ржмрж▓рзЛ' : 'Spell the word'),
+    Promo(icon: 'ЁЯзй', title: 'Matching Game', sub: widget.bn ? 'ржЫржмрж┐ ржУ рж╢ржмрзНржж ржорзЗрж▓рж╛ржУ' : 'Match pictures and words'),
   ]);
 }
 
@@ -366,7 +376,7 @@ class _PandaState extends State<Panda> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) => AnimatedBuilder(animation: c, builder: (_, __) =>
     Transform.translate(offset: Offset(0, -8 * c.value),
-      child: Text('🐼', style: TextStyle(fontSize: widget.size))));
+      child: Text('ЁЯР╝', style: TextStyle(fontSize: widget.size))));
 }
 class Wiggle extends StatefulWidget {
   final String emoji;
@@ -384,8 +394,9 @@ class _WiggleState extends State<Wiggle> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) => AnimatedBuilder(animation: c, builder: (_, __) =>
     Transform.translate(offset: Offset(0, -5 * c.value),
-      child: Transform.rotate(angle: (c.value - .5) * .1,
-        child: Text(widget.emoji, style: TextStyle(fontSize: widget.size)))));
+      child: Transform.rotate(angle: (c.value - .5) * .14,
+        child: Transform.scale(scale: .96 + (c.value * .09),
+          child: Text(widget.emoji, style: TextStyle(fontSize: widget.size))))));
 }
 class Promo extends StatelessWidget {
   final String icon, title, sub;
