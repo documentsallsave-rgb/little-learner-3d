@@ -223,6 +223,16 @@ class NumbersPage extends StatefulWidget {
 }
 class _NumbersPageState extends State<NumbersPage> {
   int selected = 5;
+
+  void selectNumber(int index) {
+    setState(() => selected = index);
+    final spelling = en[index].split('').join(' - ');
+    final message = widget.bn
+        ? '${bn[index]}. ${en[index]}. Spelling: $spelling'
+        : '$index. ${en[index]}. Spelling: $spelling';
+    say(message, widget.bn);
+  }
+
   static const en = ['ZERO','ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN','ELEVEN','TWELVE','THIRTEEN','FOURTEEN','FIFTEEN','SIXTEEN','SEVENTEEN','EIGHTEEN','NINETEEN','TWENTY'];
   static const bn = ['рж╢рзВржирзНржп','ржПржХ','ржжрзБржЗ','рждрж┐ржи','ржЪрж╛рж░','ржкрж╛ржБржЪ','ржЫржпрж╝','рж╕рж╛ржд','ржЖржЯ','ржиржпрж╝','ржжрж╢','ржПржЧрж╛рж░рзЛ','ржмрж╛рж░рзЛ','рждрзЗрж░рзЛ','ржЪрзМржжрзНржж','ржкржирзЗрж░рзЛ','рж╖рзЛрж▓рзЛ','рж╕рждрзЗрж░рзЛ','ржЖржарж╛рж░рзЛ','ржЙржирж┐рж╢','ржмрж┐рж╢'];
   @override
@@ -247,7 +257,7 @@ class _NumbersPageState extends State<NumbersPage> {
     GridView.builder(shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), itemCount: 21,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 4,
         crossAxisSpacing: 8, mainAxisSpacing: 8, childAspectRatio: 1.05),
-      itemBuilder: (_, i) => GestureDetector(onTap: () => selectLetter(i),
+      itemBuilder: (_, i) => GestureDetector(onTap: () => selectNumber(i),
         child: Container(decoration: BoxDecoration(
           gradient: LinearGradient(colors: selected == i ? [blue, purple] : [const Color(0xFF17205D), const Color(0xFF241052)]),
           borderRadius: BorderRadius.circular(14), border: Border.all(color: selected == i ? blue : const Color(0xFF6244A6))),
