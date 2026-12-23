@@ -316,8 +316,10 @@ class _PandaGamePageState extends State<PandaGamePage> with SingleTickerProvider
           onPressed: () => choose(n), child: Text('$n', style: const TextStyle(fontSize: 27, fontWeight: FontWeight.w900))))).toList()),
     ])),
     const SizedBox(height: 13),
-    Promo(icon: 'ЁЯФд', title: 'Spelling Fun', sub: widget.bn ? 'рж╢ржмрзНржжрзЗрж░ ржмрж╛ржирж╛ржи ржмрж▓рзЛ' : 'Spell the word'),
-    Promo(icon: 'ЁЯзй', title: 'Matching Game', sub: widget.bn ? 'ржЫржмрж┐ ржУ рж╢ржмрзНржж ржорзЗрж▓рж╛ржУ' : 'Match pictures and words'),
+    Promo(icon: 'ЁЯФд', title: 'Spelling Fun', sub: widget.bn ? 'рж╢ржмрзНржжрзЗрж░ ржмрж╛ржирж╛ржи ржмрж▓рзЛ' : 'Spell the word',
+      tap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => SpellingFunPage(bn: widget.bn)))),
+    Promo(icon: 'ЁЯзй', title: 'Matching Game', sub: widget.bn ? 'ржЫржмрж┐ ржУ рж╢ржмрзНржж ржорзЗрж▓рж╛ржУ' : 'Match pictures and words',
+      tap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => MatchingGamePage(bn: widget.bn)))),
   ]);
 }
 
@@ -410,14 +412,172 @@ class _WiggleState extends State<Wiggle> with SingleTickerProviderStateMixin {
 }
 class Promo extends StatelessWidget {
   final String icon, title, sub;
-  const Promo({super.key, required this.icon, required this.title, required this.sub});
+  final VoidCallback tap;
+  const Promo({super.key, required this.icon, required this.title, required this.sub, required this.tap});
   @override
-  Widget build(BuildContext context) => Container(margin: const EdgeInsets.only(bottom: 10), padding: const EdgeInsets.all(15),
-    decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF352064), Color(0xFF101C50)]),
-      borderRadius: BorderRadius.circular(18), border: Border.all(color: pink.withOpacity(.7))),
-    child: Row(children: [Text(icon, style: const TextStyle(fontSize: 38)), const SizedBox(width: 12),
-      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
-        Text(sub, style: const TextStyle(color: Colors.white70)),
-      ])), const Icon(Icons.play_circle_fill, color: Colors.white, size: 31)]));
+  Widget build(BuildContext context) => InkWell(
+    onTap: tap,
+    borderRadius: BorderRadius.circular(18),
+    child: Container(margin: const EdgeInsets.only(bottom: 10), padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF352064), Color(0xFF101C50)]),
+        borderRadius: BorderRadius.circular(18), border: Border.all(color: pink.withOpacity(.7))),
+      child: Row(children: [Text(icon, style: const TextStyle(fontSize: 38)), const SizedBox(width: 12),
+        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+          Text(sub, style: const TextStyle(color: Colors.white70)),
+        ])), const Icon(Icons.play_circle_fill, color: Colors.white, size: 31)])),
+  );
+}
+
+class SpellingFunPage extends StatefulWidget {
+  final bool bn;
+  const SpellingFunPage({super.key, required this.bn});
+  @override
+  State<SpellingFunPage> createState() => _SpellingFunPageState();
+}
+
+class _SpellingFunPageState extends State<SpellingFunPage> {
+  static const items = [
+    ['Apple', 'ЁЯНО', 'ржЖржкрзЗрж▓'], ['Ball', 'тЪ╜', 'ржмрж▓'], ['Cat', 'ЁЯР▒', 'ржмрж┐ржбрж╝рж╛рж▓'],
+    ['Dog', 'ЁЯР╢', 'ржХрзБржХрзБрж░'], ['Fish', 'ЁЯРа', 'ржорж╛ржЫ'], ['Lion', 'ЁЯжБ', 'рж╕рж┐ржВрж╣'],
+    ['Moon', 'ЁЯМЩ', 'ржЪрж╛ржБржж'], ['Tiger', 'ЁЯРп', 'ржмрж╛ржШ']
+  ];
+  int index = 0, score = 0;
+  final List<String> entered = [];
+  late List<String> choices;
+
+  @override
+  void initState() { super.initState(); _makeChoices(); }
+  String get answer => items[index][0].toUpperCase();
+
+  void _makeChoices() {
+    final chars = answer.split('');
+    final pool = <String>{...chars};
+    for (final c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')) {
+      if (pool.length >= chars.length + 3) break;
+      pool.add(c);
+    }
+    choices = pool.toList()..shuffle();
+  }
+
+  void _tapLetter(String letter) {
+    if (entered.length >= answer.length) return;
+    setState(() => entered.add(letter));
+    if (entered.length == answer.length) {
+      if (entered.join() == answer) {
+        setState(() => score += 10);
+        say(widget.bn ? 'рж╕рж╛ржмрж╛рж╢! ${items[index][2]} ржмрж╛ржирж╛ржи ржарж┐ржХ рж╣ржпрж╝рзЗржЫрзЗред' :
+          'Excellent! ${items[index][0]}. Spelling ${answer.split('').join(' ')}', widget.bn);
+        Future.delayed(const Duration(milliseconds: 900), () {
+          if (!mounted) return;
+          setState(() { index = (index + 1) % items.length; entered.clear(); _makeChoices(); });
+        });
+      } else {
+        say(widget.bn ? 'ржЖржмрж╛рж░ ржЪрзЗрж╖рзНржЯрж╛ ржХрж░рзЛред' : 'Try again.', widget.bn);
+        Future.delayed(const Duration(milliseconds: 700), () {
+          if (mounted) setState(() => entered.clear());
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text(widget.bn ? 'ржмрж╛ржирж╛ржи рж╢рзЗржЦрж╛рж░ ржЦрзЗрж▓рж╛' : 'Spelling Fun')),
+    body: ListView(padding: const EdgeInsets.all(18), children: [
+      Heading(title: widget.bn ? 'рж╢ржмрзНржжрзЗрж░ ржмрж╛ржирж╛ржи рж╕рж╛ржЬрж╛ржУ' : 'Spell the word',
+        sub: widget.bn ? 'ржЕржХрзНрж╖рж░ржЧрзБрж▓рзЛ рж╕ржарж┐ржХ ржХрзНрж░ржорзЗ ржЪрж╛ржкрзЛ' : 'Tap the letters in the correct order'),
+      NeonCard(child: Column(children: [
+        Wiggle(emoji: items[index][1], size: 92),
+        const SizedBox(height: 8),
+        Text(widget.bn ? items[index][2] : items[index][0],
+          style: const TextStyle(fontSize: 25, fontWeight: FontWeight.w900, color: Colors.amber)),
+        Text('тнР $score XP', style: const TextStyle(color: Colors.amber, fontSize: 18)),
+        const SizedBox(height: 18),
+        Wrap(alignment: WrapAlignment.center, spacing: 7, children: List.generate(answer.length, (i) =>
+          Container(width: 39, height: 48, alignment: Alignment.center,
+            decoration: BoxDecoration(color: const Color(0xFF0D1646), borderRadius: BorderRadius.circular(9),
+              border: Border.all(color: pink)),
+            child: Text(i < entered.length ? entered[i] : '?',
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900))))),
+        const SizedBox(height: 18),
+        Wrap(alignment: WrapAlignment.center, spacing: 9, runSpacing: 9, children: choices.map((letter) =>
+          SizedBox(width: 48, height: 48, child: FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: blue, padding: EdgeInsets.zero),
+            onPressed: () => _tapLetter(letter),
+            child: Text(letter, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900)),
+          ))).toList()),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(onPressed: () => setState(entered.clear),
+          icon: const Icon(Icons.refresh), label: Text(widget.bn ? 'ржЖржмрж╛рж░ рж╢рзБрж░рзБ' : 'Reset')),
+        TextButton.icon(onPressed: () => say('${items[index][0]}. ${answer.split('').join(' - ')}', false),
+          icon: const Icon(Icons.volume_up), label: Text(widget.bn ? 'ржмрж╛ржирж╛ржи рж╢рзЛржирзЛ' : 'Hear spelling')),
+      ])),
+    ]),
+  );
+}
+
+class MatchingGamePage extends StatefulWidget {
+  final bool bn;
+  const MatchingGamePage({super.key, required this.bn});
+  @override
+  State<MatchingGamePage> createState() => _MatchingGamePageState();
+}
+
+class _MatchingGamePageState extends State<MatchingGamePage> {
+  static const pairs = [
+    ['ЁЯНО', 'Apple', 'ржЖржкрзЗрж▓'], ['тЪ╜', 'Ball', 'ржмрж▓'], ['ЁЯР▒', 'Cat', 'ржмрж┐ржбрж╝рж╛рж▓'],
+    ['ЁЯР╢', 'Dog', 'ржХрзБржХрзБрж░'], ['ЁЯРа', 'Fish', 'ржорж╛ржЫ'], ['ЁЯНЗ', 'Grapes', 'ржЖржЩрзБрж░']
+  ];
+  int? selectedPicture, selectedWord;
+  final Set<int> matched = {};
+  int score = 0;
+
+  void _check() {
+    if (selectedPicture == null || selectedWord == null) return;
+    if (selectedPicture == selectedWord) {
+      setState(() { matched.add(selectedPicture!); score += 10; });
+      say(widget.bn ? 'ржЦрзБржм ржнрж╛рж▓рзЛ! ржорж┐рж▓рзЗржЫрзЗред' : 'Great match!', widget.bn);
+    } else {
+      say(widget.bn ? 'ржорзЗрж▓рзЗржирж┐, ржЖржмрж╛рж░ ржЪрзЗрж╖рзНржЯрж╛ ржХрж░рзЛред' : 'Not a match. Try again.', widget.bn);
+    }
+    Future.delayed(const Duration(milliseconds: 500), () {
+      if (mounted) setState(() { selectedPicture = null; selectedWord = null; });
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text(widget.bn ? 'ржорж┐рж▓ ржЦрзЛржБржЬрж╛рж░ ржЦрзЗрж▓рж╛' : 'Matching Game')),
+    body: ListView(padding: const EdgeInsets.all(16), children: [
+      Heading(title: widget.bn ? 'ржЫржмрж┐ ржУ рж╢ржмрзНржж ржорзЗрж▓рж╛ржУ' : 'Match pictures and words',
+        sub: widget.bn ? 'ржПржХржЯрж┐ ржЫржмрж┐ ржУ рждрж╛рж░ рж╕ржарж┐ржХ рж╢ржмрзНржж ржмрзЗржЫрзЗ ржирж╛ржУ' : 'Choose a picture and its matching word'),
+      NeonCard(child: Column(children: [
+        Text('тнР $score XP', style: const TextStyle(color: Colors.amber, fontSize: 20, fontWeight: FontWeight.w900)),
+        const SizedBox(height: 12),
+        const Text('PICTURES', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold)),
+        Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: List.generate(pairs.length, (i) =>
+          SizedBox(width: 82, height: 72, child: OutlinedButton(
+            style: OutlinedButton.styleFrom(backgroundColor: matched.contains(i) ? Colors.green.withOpacity(.25) :
+              selectedPicture == i ? pink.withOpacity(.35) : const Color(0xFF111A50)),
+            onPressed: matched.contains(i) ? null : () { setState(() => selectedPicture = i); _check(); },
+            child: Text(pairs[i][0], style: const TextStyle(fontSize: 29)),
+          )))),
+        const SizedBox(height: 18),
+        const Text('WORDS', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold)),
+        Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: List.generate(pairs.length, (i) =>
+          SizedBox(width: 95, height: 48, child: OutlinedButton(
+            style: OutlinedButton.styleFrom(backgroundColor: matched.contains(i) ? Colors.green.withOpacity(.25) :
+              selectedWord == i ? blue.withOpacity(.4) : const Color(0xFF111A50)),
+            onPressed: matched.contains(i) ? null : () { setState(() => selectedWord = i); _check(); },
+            child: Text(widget.bn ? pairs[i][2] : pairs[i][1],
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+          )))),
+        const SizedBox(height: 12),
+        if (matched.length == pairs.length)
+          FilledButton(onPressed: () => setState(() { matched.clear(); score = 0; }),
+            child: Text(widget.bn ? 'ржЖржмрж╛рж░ ржЦрзЗрж▓рзЛ' : 'Play again')),
+      ])),
+    ]),
+  );
 }
